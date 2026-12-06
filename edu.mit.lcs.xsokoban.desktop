@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=XSokoban
+Comment=A classic Sokoban puzzle game
+Exec=xsokoban
+Terminal=false
+Categories=Game;LogicGame;
+StartupWMClass=XSokoban
