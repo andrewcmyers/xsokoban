@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>edu.mit.lcs.xsokoban</id>
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>LicenseRef-public-domain</project_license>
+  <name>XSokoban</name>
+  <summary>A classic Sokoban puzzle game for X11</summary>
+  <description>
+    <p>
+      XSokoban is a single-player puzzle game in which you push objects
+      around a maze and try to place them all on the goal squares.
+    </p>
+    <p>
+      Play with the keyboard or mouse, undo moves, save a game, and work
+      through the included collection of levels.
+    </p>
+  </description>
+  <categories>
+    <category>Game</category>
+    <category>LogicGame</category>
+  </categories>
+  <keywords>
+    <keyword>Sokoban</keyword>
+    <keyword>puzzle</keyword>
+    <keyword>logic</keyword>
+  </keywords>
+  <launchable type="desktop-id">edu.mit.lcs.xsokoban.desktop</launchable>
+  <url type="homepage">http://xsokoban.lcs.mit.edu/xsokoban.html</url>
+  <url type="bugtracker">https://github.com/andrewcmyers/xsokoban/issues</url>
+  <url type="vcs-browser">https://github.com/andrewcmyers/xsokoban</url>
+</component>
