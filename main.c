@@ -365,7 +365,7 @@ short VerifyScore(short optlevel)
     ret = ReadScreen();
     if (ret) return ret;
     if (Verify(movelen, moveseq)) {
-	ret = Score(_false_);
+	ret = Score();
 	scorelevel = 0; /* don't score again */
 	if (ret == 0) ret = E_ENDGAME;
     } else {
@@ -400,7 +400,7 @@ static short GameLoop(void)
 	ret = Play();
 	if ((scorelevel > 0) && scoring) {
 	    int ret2;
-	    ret2 = Score(_false_);
+	    ret2 = Score();
 	    Error(ret2);
 	    scorelevel = 0;
 	}
