@@ -51,8 +51,8 @@ extern int fclose(FILE *);
 extern time_t time(time_t *);
 #endif
 
-#if !defined(MKTEMP_PROTO)
-extern char *mktemp(char *tempfile);
+#if !defined(MKSTEMP_PROTO)
+extern int mkstemp(char *tempfile);
 #endif
 
 #if !defined(PERROR_PROTO)

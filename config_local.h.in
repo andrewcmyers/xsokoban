@@ -30,8 +30,8 @@
 /* Is there a prototype for "time"? */
 #undef TIME_PROTO
 
-/* Is there a prototype for "mktemp"? */
-#undef MKTEMP_PROTO
+/* Is there a prototype for "mkstemp"? */
+#undef MKSTEMP_PROTO
 
 /* Is there a prototype for "perror" in <errno.h>? */
 #undef PERROR_PROTO

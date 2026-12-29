@@ -69,7 +69,9 @@ extern short DisplayScores_(Display *dpy, Window win, short *newlev)
 	}
     }
     ComputeRanks();
-    status = XGetWindowAttributes(dpy, win, &wa); assert(status);
+    status = XGetWindowAttributes(dpy, win, &wa);
+    assert(status);
+    (void)status;
     scrollbar = XCreateSimpleWindow(dpy, win,
 				    wa.width - sb_width, 0,
 				    sb_width, wa.height - panel_height,

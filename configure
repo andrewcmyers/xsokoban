@@ -4519,14 +4519,14 @@ cat confdefs.h - <<_ACEOF >conftest.$ac_ext
 int
 main (void)
 {
-char *s = mktemp("fooXXXXXX");
+char s[] = "fooXXXXXX"; int fd = mkstemp(s);
   ;
   return 0;
 }
 _ACEOF
 if ac_fn_c_try_link "$LINENO"
 then :
-  printf "%s\n" "#define MKTEMP_PROTO 1" >>confdefs.h
+  printf "%s\n" "#define MKSTEMP_PROTO 1" >>confdefs.h
 
 fi
 rm -f core conftest.err conftest.$ac_objext conftest.beam \

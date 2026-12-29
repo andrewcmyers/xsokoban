@@ -604,8 +604,9 @@ static short FindPos()
      finish Score(), AND someone else decides to break the lock, AND
      they pick the same temporary name, they may write on top of the
      same file. Then we could scramble the score file by moving it with
-     alacrity to SCOREFILE before they finish their update. This is
-     quite unlikely, but possible.
+     alacrity to SCOREFILE before they finish their update. mkstemp()
+     prevents this by creating the temporary file exclusively, except
+     on network file systems that do not support exclusive creation.
 
      We could limit the damage by writing just the one score we're
      adding to a temporary file *when we can't acquire the lock*. Then,
@@ -625,6 +626,26 @@ static short FindPos()
 
 char const *tempnm = SCOREFILE "XXXXXX";
 
+/*  Create and open for writing a new, uniquely named file. "path" must
+    end in "XXXXXX", which is overwritten to yield the name of the file.
+    The file is readable by everyone but writable only by its owner,
+    regardless of the umask. Returns NULL, leaving no file behind, on
+    failure.
+*/
+static FILE *OpenTempFile(char *path /* in out */)
+{
+  FILE *f;
+  int fd = mkstemp(path);
+
+  if (fd < 0) return NULL;
+  if (0 > fchmod(fd, 0644) || !(f = fdopen(fd, "w"))) {
+    (void)close(fd);
+    (void)unlink(path);
+    return NULL;
+  }
+  return f;
+}
+
 static short WriteScore()
 {
   short ret = 0;
@@ -633,8 +654,7 @@ static short WriteScore()
   char tempfile[MAXPATHLEN];
   strcpy(tempfile, tempnm);
 
-  (void)mktemp(tempfile);
-  scorefile = fopen(tempfile, "w");
+  scorefile = OpenTempFile(tempfile);
   if (!scorefile) return E_FOPENSCORE;
   sfdbn = fileno(scorefile);
 

@@ -204,6 +204,7 @@ extern short Play(void)
 		ok = ApplyMoves(tempsave, move_history);
 		RecordChange();
 		assert(ok);
+		(void)ok;
 		ShowScreen();
 		assert(tempsave == moves);
 	    }

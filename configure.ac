@@ -218,7 +218,7 @@ AC_LINK_IFELSE([AC_LANG_PROGRAM([[#include <time.h>]], [[time_t t; t = time(&t);
 
 AC_LINK_IFELSE([AC_LANG_PROGRAM([[#include <time.h>]], [[time_t t; struct tm stm = *localtime(&t);]])],[AC_DEFINE(LOCALTIME_PROTO)],[])
 
-AC_LINK_IFELSE([AC_LANG_PROGRAM([[#include <stdlib.h>]], [[char *s = mktemp("fooXXXXXX"); ]])],[AC_DEFINE(MKTEMP_PROTO)],[])
+AC_LINK_IFELSE([AC_LANG_PROGRAM([[#include <stdlib.h>]], [[char s[] = "fooXXXXXX"; int fd = mkstemp(s);]])],[AC_DEFINE(MKSTEMP_PROTO)],[])
 
 AC_LINK_IFELSE([AC_LANG_PROGRAM([[#include <errno.h>
 #include <stdio.h>]], [[perror("bleah"); ]])],[AC_DEFINE(PERROR_PROTO)],[])
