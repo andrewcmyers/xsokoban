@@ -3,6 +3,8 @@ xsokoban/Makefile
 xsokoban/Makefile.in
 xsokoban/README
 xsokoban/FILES
+xsokoban/edu.mit.lcs.xsokoban.desktop
+xsokoban/edu.mit.lcs.xsokoban.metainfo.xml
 xsokoban/config.h
 xsokoban/configure
 xsokoban/configure.in

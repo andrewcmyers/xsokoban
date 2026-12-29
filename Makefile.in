@@ -29,6 +29,7 @@ MKDIR = /bin/mkdir
 INSTALL_BIN = /usr/local/bin
 INSTALL_LIB = /usr/local/lib/xsokoban
 INSTALL_MAN = /usr/local/man/man1
+INSTALL_SHARE = /usr/local/share
 
 ##### Nothing from here on should need customization ######################
 
@@ -48,6 +49,9 @@ clobber: clean
 install: xsokoban
 	$(INSTALL) -s -o $(OWNER) -m 4755 xsokoban $(INSTALL_BIN)/xsokoban
 	$(INSTALL) xsokoban.man $(INSTALL_MAN)/xsokoban.1
+	$(MKDIR) -p $(INSTALL_SHARE)/applications $(INSTALL_SHARE)/metainfo
+	$(INSTALL) -m 644 edu.mit.lcs.xsokoban.desktop $(INSTALL_SHARE)/applications/edu.mit.lcs.xsokoban.desktop
+	$(INSTALL) -m 644 edu.mit.lcs.xsokoban.metainfo.xml $(INSTALL_SHARE)/metainfo/edu.mit.lcs.xsokoban.metainfo.xml
 	-$(MKDIR) $(INSTALL_LIB)
 	-$(MKDIR) $(INSTALL_LIB)/scores
 	-$(MKDIR) $(INSTALL_LIB)/saves
