@@ -258,7 +258,7 @@ define(ACHTONS_CHECK,
 #include <$1>
     ],
     [unsigned short x,y; x = htons(y);],
-    [AC_DEFINE($2)
+    [[AC_DEFINE($2)]
      found_htons=yes
      AC_MSG_RESULT(yes)],
     AC_MSG_RESULT(no)))
