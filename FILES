@@ -5,7 +5,7 @@ xsokoban/README
 xsokoban/FILES
 xsokoban/config.h
 xsokoban/configure
-xsokoban/configure.in
+xsokoban/configure.ac
 xsokoban/config_local.h
 xsokoban/config_local.h.in
 xsokoban/defaults.h
